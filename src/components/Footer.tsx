@@ -42,7 +42,7 @@ export const Footer: React.FC<FooterProps> = ({ currentPage, showBackToTop }) =>
             </nav>
           </div>
 
-          <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+          <div className="pt-6 flex items-center justify-center md:justify-start text-xs sm:text-sm">
             <div className="text-center md:text-left">
               &copy; {new Date().getFullYear()}{' '}
               <a
@@ -51,28 +51,7 @@ export const Footer: React.FC<FooterProps> = ({ currentPage, showBackToTop }) =>
               >
                 Faith Njoki
               </a>
-              . All Rights Reserved.{' '}
-              <span aria-hidden="true" className="mx-1.5 text-white/30">·</span>
-              <a
-                href="https://fradynex.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white/75 hover:text-white transition-colors"
-              >
-                Fradynex Solutions LTD
-              </a>
-            </div>
-
-            <div className="text-center md:text-right text-white/65">
-              Template foundation designed by{' '}
-              <a
-                href="https://htmlcodex.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#F5B731] hover:underline"
-              >
-                HTML Codex
-              </a>
+              . All Rights Reserved.
             </div>
           </div>
         </div>

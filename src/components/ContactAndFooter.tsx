@@ -1,16 +1,13 @@
 import React, { useState } from 'react';
 import {
   ArrowUpRight,
-  Check,
   CheckCircle2,
   Github,
   Globe,
   Linkedin,
   Mail,
   MessageCircle,
-  Pencil,
   Send,
-  X,
 } from 'lucide-react';
 import { buildWhatsAppUrl, EditableProfileMeta } from '../data/portfolioData';
 
@@ -22,12 +19,10 @@ const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' 
 
 interface ContactSectionProps {
   profileMeta: EditableProfileMeta;
-  onUpdateProfileMeta: (next: EditableProfileMeta) => void;
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({
   profileMeta,
-  onUpdateProfileMeta,
 }) => {
   const [formState, setFormState] = useState({
     name: '',
@@ -38,9 +33,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const [formError, setFormError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  const [editingLinks, setEditingLinks] = useState(false);
-  const [metaDraft, setMetaDraft] = useState<EditableProfileMeta>(profileMeta);
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formState.name.trim() || !formState.email.trim() || !formState.message.trim()) {
@@ -49,12 +41,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     }
     setFormError(null);
     setSubmitted(true);
-  };
-
-  const handleSaveMeta = (e: React.FormEvent) => {
-    e.preventDefault();
-    onUpdateProfileMeta(metaDraft);
-    setEditingLinks(false);
   };
 
   const mailtoHref = `mailto:${encodeURIComponent(profileMeta.email)}?subject=${encodeURIComponent(
@@ -91,203 +77,108 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               </p>
             </div>
 
-            {editingLinks ? (
-              <form
-                onSubmit={handleSaveMeta}
-                className="bg-white rounded-xl border border-[#5A3EC8] p-6 space-y-4"
-              >
-                <div className="flex items-center justify-between">
-                  <h3 className="font-display text-base font-bold text-[#12141D]">
-                    Update Contact &amp; Social Links
-                  </h3>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMetaDraft(profileMeta);
-                      setEditingLinks(false);
-                    }}
-                    className="text-[#525866] hover:text-[#12141D]"
-                    aria-label="Cancel editing contact info"
+            <div className="space-y-4 pt-2">
+              <div className="pb-4 border-b border-[#E6E8EE] flex items-start gap-3.5">
+                <span className="w-10 h-10 rounded-lg bg-[#F4F1FD] text-[#5A3EC8] flex items-center justify-center shrink-0 mt-0.5">
+                  <WhatsAppIcon className="w-5 h-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-[#525866]">WhatsApp</p>
+                  <a
+                    href={whatsappDirectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-0.5 inline-flex items-center gap-1 font-display text-base sm:text-lg font-semibold text-[#12141D] hover:text-[#5A3EC8] transition-colors tabular-nums"
                   >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[#12141D] mb-1">
-                    WhatsApp Number
-                  </label>
-                  <input
-                    type="tel"
-                    value={metaDraft.whatsappNumber}
-                    onChange={(e) =>
-                      setMetaDraft({ ...metaDraft, whatsappNumber: e.target.value })
-                    }
-                    className="w-full px-3 py-2 text-sm border border-[#D7DAE2] rounded-lg"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[#12141D] mb-1">
-                    Direct Email
-                  </label>
-                  <input
-                    type="email"
-                    value={metaDraft.email}
-                    onChange={(e) => setMetaDraft({ ...metaDraft, email: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#D7DAE2] rounded-lg"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[#12141D] mb-1">
-                    LinkedIn Profile URL
-                  </label>
-                  <input
-                    type="url"
-                    value={metaDraft.linkedinUrl}
-                    onChange={(e) =>
-                      setMetaDraft({ ...metaDraft, linkedinUrl: e.target.value })
-                    }
-                    className="w-full px-3 py-2 text-sm border border-[#D7DAE2] rounded-lg"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[#12141D] mb-1">
-                    GitHub Profile URL
-                  </label>
-                  <input
-                    type="url"
-                    value={metaDraft.githubUrl}
-                    onChange={(e) =>
-                      setMetaDraft({ ...metaDraft, githubUrl: e.target.value })
-                    }
-                    className="w-full px-3 py-2 text-sm border border-[#D7DAE2] rounded-lg"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#5A3EC8] text-white text-xs font-semibold hover:bg-[#482FB0]"
-                >
-                  <Check className="w-3.5 h-3.5" />
-                  Save Contact Info
-                </button>
-              </form>
-            ) : (
-              <div className="space-y-4 pt-2">
-                <div className="pb-4 border-b border-[#E6E8EE] flex items-start justify-between gap-4">
-                  <div className="flex items-start gap-3.5 min-w-0">
-                    <span className="w-10 h-10 rounded-lg bg-[#F4F1FD] text-[#5A3EC8] flex items-center justify-center shrink-0 mt-0.5">
-                      <WhatsAppIcon className="w-5 h-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-xs font-medium text-[#525866]">WhatsApp</p>
-                      <a
-                        href={whatsappDirectUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-0.5 inline-flex items-center gap-1 font-display text-base sm:text-lg font-semibold text-[#12141D] hover:text-[#5A3EC8] transition-colors tabular-nums"
-                      >
-                        {profileMeta.whatsappNumber}
-                        <ArrowUpRight className="w-4 h-4 text-[#5A3EC8]" />
-                      </a>
-                      <p className="text-xs text-[#525866] mt-0.5">Message directly on WhatsApp</p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMetaDraft(profileMeta);
-                      setEditingLinks(true);
-                    }}
-                    className="p-2 rounded-lg text-[#525866] hover:text-[#5A3EC8] hover:bg-[#F7F8FA] transition-colors shrink-0"
-                    aria-label="Edit contact and social links"
-                    title="Edit contact links"
-                  >
-                    <Pencil className="w-4 h-4" />
-                  </button>
-                </div>
-
-                <div className="pb-4 border-b border-[#E6E8EE] flex items-start gap-3.5">
-                  <span className="w-10 h-10 rounded-lg bg-[#F4F1FD] text-[#5A3EC8] flex items-center justify-center shrink-0 mt-0.5">
-                    <Mail className="w-5 h-5" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium text-[#525866]">Direct Email</p>
-                    <a
-                      href={`mailto:${profileMeta.email}`}
-                      className="mt-0.5 inline-block font-display text-base sm:text-lg font-semibold text-[#12141D] hover:text-[#5A3EC8] transition-colors break-all"
-                    >
-                      {profileMeta.email}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="pb-4 border-b border-[#E6E8EE] flex items-start gap-3.5">
-                  <span className="w-10 h-10 rounded-lg bg-[#F4F1FD] text-[#5A3EC8] flex items-center justify-center shrink-0 mt-0.5">
-                    <Globe className="w-5 h-5" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium text-[#525866]">
-                      Technology Company
-                    </p>
-                    <a
-                      href="https://fradynex.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-0.5 inline-flex items-center gap-1 font-display text-base sm:text-lg font-semibold text-[#12141D] hover:text-[#5A3EC8] transition-colors"
-                    >
-                      Fradynex Solutions LTD
-                      <ArrowUpRight className="w-4 h-4 text-[#5A3EC8]" />
-                    </a>
-                    <p className="text-xs text-[#525866] mt-0.5">https://fradynex.com</p>
-                  </div>
-                </div>
-
-                <div className="pt-1">
-                  <p className="text-xs font-medium text-[#525866] mb-3">
-                    Social &amp; Direct Links
-                  </p>
-                  <div className="flex items-center gap-3">
-                    <a
-                      href={whatsappDirectUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#5A3EC8] hover:bg-[#482FB0] text-white transition-colors"
-                      aria-label="Contact Faith Njoki on WhatsApp"
-                      title="WhatsApp"
-                    >
-                      <WhatsAppIcon className="w-5 h-5" />
-                    </a>
-                    <a
-                      href={profileMeta.linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#5A3EC8] hover:bg-[#482FB0] text-white transition-colors"
-                      aria-label="LinkedIn"
-                      title="LinkedIn"
-                    >
-                      <Linkedin className="w-5 h-5" />
-                    </a>
-                    <a
-                      href={profileMeta.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#5A3EC8] hover:bg-[#482FB0] text-white transition-colors"
-                      aria-label="GitHub"
-                      title="GitHub"
-                    >
-                      <Github className="w-5 h-5" />
-                    </a>
-                    <a
-                      href={`mailto:${profileMeta.email}`}
-                      className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#F7F8FA] border border-[#E6E8EE] hover:border-[#5A3EC8] text-[#12141D] hover:text-[#5A3EC8] transition-colors"
-                      aria-label="Email Faith Njoki"
-                      title="Email"
-                    >
-                      <Mail className="w-5 h-5" />
-                    </a>
-                  </div>
+                    {profileMeta.whatsappNumber}
+                    <ArrowUpRight className="w-4 h-4 text-[#5A3EC8]" />
+                  </a>
+                  <p className="text-xs text-[#525866] mt-0.5">Message directly on WhatsApp</p>
                 </div>
               </div>
-            )}
+
+              <div className="pb-4 border-b border-[#E6E8EE] flex items-start gap-3.5">
+                <span className="w-10 h-10 rounded-lg bg-[#F4F1FD] text-[#5A3EC8] flex items-center justify-center shrink-0 mt-0.5">
+                  <Mail className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-[#525866]">Direct Email</p>
+                  <a
+                    href={`mailto:${profileMeta.email}`}
+                    className="mt-0.5 inline-block font-display text-base sm:text-lg font-semibold text-[#12141D] hover:text-[#5A3EC8] transition-colors break-all"
+                  >
+                    {profileMeta.email}
+                  </a>
+                </div>
+              </div>
+
+              <div className="pb-4 border-b border-[#E6E8EE] flex items-start gap-3.5">
+                <span className="w-10 h-10 rounded-lg bg-[#F4F1FD] text-[#5A3EC8] flex items-center justify-center shrink-0 mt-0.5">
+                  <Globe className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-[#525866]">
+                    Technology Company
+                  </p>
+                  <a
+                    href="https://fradynex.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-0.5 inline-flex items-center gap-1 font-display text-base sm:text-lg font-semibold text-[#12141D] hover:text-[#5A3EC8] transition-colors"
+                  >
+                    Fradynex Solutions LTD
+                    <ArrowUpRight className="w-4 h-4 text-[#5A3EC8]" />
+                  </a>
+                  <p className="text-xs text-[#525866] mt-0.5">https://fradynex.com</p>
+                </div>
+              </div>
+
+              <div className="pt-1">
+                <p className="text-xs font-medium text-[#525866] mb-3">
+                  Social &amp; Direct Links
+                </p>
+                <div className="flex items-center gap-3">
+                  <a
+                    href={whatsappDirectUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#5A3EC8] hover:bg-[#482FB0] text-white transition-colors"
+                    aria-label="Contact Faith Njoki on WhatsApp"
+                    title="WhatsApp"
+                  >
+                    <WhatsAppIcon className="w-5 h-5" />
+                  </a>
+                  <a
+                    href={profileMeta.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#5A3EC8] hover:bg-[#482FB0] text-white transition-colors"
+                    aria-label="LinkedIn"
+                    title="LinkedIn"
+                  >
+                    <Linkedin className="w-5 h-5" />
+                  </a>
+                  <a
+                    href={profileMeta.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#5A3EC8] hover:bg-[#482FB0] text-white transition-colors"
+                    aria-label="GitHub"
+                    title="GitHub"
+                  >
+                    <Github className="w-5 h-5" />
+                  </a>
+                  <a
+                    href={`mailto:${profileMeta.email}`}
+                    className="inline-flex items-center justify-center w-11 h-11 rounded-lg bg-[#F7F8FA] border border-[#E6E8EE] hover:border-[#5A3EC8] text-[#12141D] hover:text-[#5A3EC8] transition-colors"
+                    aria-label="Email Faith Njoki"
+                    title="Email"
+                  >
+                    <Mail className="w-5 h-5" />
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Right Column: Clean Interactive Contact Form */}

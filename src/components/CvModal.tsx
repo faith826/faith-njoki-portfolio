@@ -179,10 +179,6 @@ export const CvModal: React.FC<CvModalProps> = ({
             </div>
           </div>
 
-          <p className="pt-4 border-t border-[#E6E8EE] text-xs text-[#525866]">
-            Note: Academic qualifications and additional certifications can be customized directly
-            in the Qualifications tab on the portfolio page prior to printing.
-          </p>
         </div>
       </div>
     </div>

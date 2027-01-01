@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Eye, Pencil } from 'lucide-react';
+import { ArrowUpRight, Eye } from 'lucide-react';
 import { PlatformProject, ProjectFilterGroup } from '../data/portfolioData';
 import { PlatformVisual } from './PlatformVisual';
 
 interface ProjectsSectionProps {
   projects: PlatformProject[];
-  onOpenProject: (project: PlatformProject, startEditing?: boolean) => void;
+  onOpenProject: (project: PlatformProject) => void;
 }
 
 const FILTER_OPTIONS: { id: ProjectFilterGroup; label: string }[] = [
@@ -45,7 +45,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 {filteredProjects.length}
               </span>{' '}
               of <span className="tabular-nums">{projects.length}</span> featured platforms · Click
-              any card to view full details or edit descriptions
+              any card to view full details
             </p>
           </div>
 
@@ -113,7 +113,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               <div className="mt-6 pt-5 border-t border-white/12 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => onOpenProject(companyProject, false)}
+                  onClick={() => onOpenProject(companyProject)}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#5A3EC8] hover:bg-[#6D52D8] text-white text-sm font-semibold transition-colors whitespace-nowrap"
                 >
                   <Eye className="w-4 h-4" />
@@ -128,14 +128,6 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   Visit {companyProject.displayUrl}
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
-                <button
-                  type="button"
-                  onClick={() => onOpenProject(companyProject, true)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2.5 text-xs font-medium text-white/70 hover:text-white transition-colors whitespace-nowrap ml-auto"
-                >
-                  <Pencil className="w-3.5 h-3.5" />
-                  Edit Details
-                </button>
               </div>
             </div>
           </article>
@@ -200,34 +192,23 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 <div className="mt-5 pt-4 border-t border-[#E6E8EE] flex items-center justify-between gap-2">
                   <button
                     type="button"
-                    onClick={() => onOpenProject(project, false)}
+                    onClick={() => onOpenProject(project)}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#5A3EC8] hover:bg-[#482FB0] text-white text-xs font-semibold transition-colors whitespace-nowrap"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     View Project
                   </button>
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => onOpenProject(project, true)}
-                      className="p-2 rounded-lg text-[#525866] hover:text-[#5A3EC8] hover:bg-[#F7F8FA] transition-colors"
-                      aria-label={`Edit ${project.title} description`}
-                      title="Edit description"
-                    >
-                      <Pencil className="w-4 h-4" />
-                    </button>
-                    <a
-                      href={project.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-[#E6E8EE] hover:border-[#5A3EC8] text-xs font-semibold text-[#12141D] hover:text-[#5A3EC8] transition-colors whitespace-nowrap"
-                      aria-label={`Visit ${project.title} website`}
-                    >
-                      Visit
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
+                  <a
+                    href={project.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-lg border border-[#E6E8EE] hover:border-[#5A3EC8] text-xs font-semibold text-[#12141D] hover:text-[#5A3EC8] transition-colors whitespace-nowrap"
+                    aria-label={`Visit ${project.title} website`}
+                  >
+                    Visit
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
                 </div>
               </div>
             </article>

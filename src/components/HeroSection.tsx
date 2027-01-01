@@ -9,7 +9,6 @@ import {
 interface HeroSectionProps {
   profileMeta: EditableProfileMeta;
   onOpenCv: () => void;
-  onUpdatePortrait?: (dataUrl: string | null) => void;
 }
 
 const STATS = [

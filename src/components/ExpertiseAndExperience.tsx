@@ -1,24 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   ArrowRight,
-  Check,
   Code2,
   Cpu,
   Database,
   Globe,
   Layers,
   PenTool,
-  Pencil,
-  Plus,
-  RotateCcw,
-  Trash2,
-  X,
 } from 'lucide-react';
-import {
-  CORE_EXPERTISE,
-  ExperienceItem,
-  TimelineEntry,
-} from '../data/portfolioData';
+import { CORE_EXPERTISE, TimelineEntry } from '../data/portfolioData';
 
 const ICON_MAP = {
   code: Code2,
@@ -102,82 +92,12 @@ export const ExpertiseSection: React.FC = () => {
 };
 
 interface ExperienceSectionProps {
-  experienceItems?: ExperienceItem[];
-  onUpdateExperienceItem?: (updated: ExperienceItem) => void;
   timelineItems: TimelineEntry[];
-  onSaveTimelineItem: (entry: TimelineEntry) => void;
-  onAddTimelineItem: (entry: TimelineEntry) => void;
-  onDeleteTimelineItem: (id: string) => void;
-  onResetTimeline: () => void;
 }
 
 export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
   timelineItems,
-  onSaveTimelineItem,
-  onAddTimelineItem,
-  onDeleteTimelineItem,
-  onResetTimeline,
 }) => {
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [draft, setDraft] = useState<TimelineEntry | null>(null);
-  const [draftBullets, setDraftBullets] = useState('');
-
-  const [adding, setAdding] = useState(false);
-  const [newEntry, setNewEntry] = useState({
-    role: '',
-    organization: '',
-    period: '',
-    bullets: '',
-  });
-
-  const startEdit = (entry: TimelineEntry) => {
-    setEditingId(entry.id);
-    setDraft({ ...entry });
-    setDraftBullets(entry.responsibilities.join('\n'));
-  };
-
-  const cancelEdit = () => {
-    setEditingId(null);
-    setDraft(null);
-    setDraftBullets('');
-  };
-
-  const saveEdit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!draft) return;
-    const cleaned = draftBullets
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(Boolean);
-    onSaveTimelineItem({
-      ...draft,
-      role: draft.role.trim() || draft.role,
-      organization: draft.organization.trim() || draft.organization,
-      period: draft.period.trim() || 'Add employment dates',
-      responsibilities: cleaned.length > 0 ? cleaned : draft.responsibilities,
-    });
-    cancelEdit();
-  };
-
-  const handleCreate = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newEntry.role.trim() || !newEntry.organization.trim()) return;
-    const cleaned = newEntry.bullets
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(Boolean);
-    onAddTimelineItem({
-      id: `work-custom-${Date.now()}`,
-      role: newEntry.role.trim(),
-      organization: newEntry.organization.trim(),
-      period: newEntry.period.trim() || 'Add employment dates',
-      responsibilities:
-        cleaned.length > 0 ? cleaned : ['Add key responsibilities for this role.'],
-    });
-    setNewEntry({ role: '', organization: '', period: '', bullets: '' });
-    setAdding(false);
-  };
-
   return (
     <section
       id="experience"
@@ -186,117 +106,14 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-6 border-b border-[#E6E8EE]">
-          <div>
-            <h2
-              id="work-experience-heading"
-              className="font-display text-3xl sm:text-4xl font-extrabold text-[#12141D] tracking-tight"
-            >
-              // Work Experience
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => setAdding((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#5A3EC8] hover:bg-[#482FB0] text-white text-xs font-semibold transition-colors whitespace-nowrap"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              Add Experience
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onResetTimeline();
-                cancelEdit();
-                setAdding(false);
-              }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#F7F8FA] border border-[#E6E8EE] hover:border-[#5A3EC8] text-xs font-semibold text-[#525866] hover:text-[#12141D] transition-colors whitespace-nowrap"
-              title="Reset work experience to defaults"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              Reset
-            </button>
-          </div>
-        </div>
-
-        {/* Add New Experience Entry Form */}
-        {adding && (
-          <form
-            onSubmit={handleCreate}
-            className="mb-10 rounded-2xl bg-[#F7F8FA] border border-[#5A3EC8] p-6 space-y-4"
+        <div className="mb-12 pb-6 border-b border-[#E6E8EE]">
+          <h2
+            id="work-experience-heading"
+            className="font-display text-3xl sm:text-4xl font-extrabold text-[#12141D] tracking-tight"
           >
-            <div className="flex items-center justify-between">
-              <h3 className="font-display text-base font-bold text-[#12141D]">
-                Add Work Experience
-              </h3>
-              <button
-                type="button"
-                onClick={() => setAdding(false)}
-                className="text-[#525866] hover:text-[#12141D]"
-                aria-label="Cancel adding work experience"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <input
-                type="text"
-                required
-                value={newEntry.role}
-                onChange={(e) => setNewEntry({ ...newEntry, role: e.target.value })}
-                placeholder="Position / Job Title *"
-                className="px-3.5 py-2.5 text-sm bg-white border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-              />
-              <input
-                type="text"
-                required
-                value={newEntry.organization}
-                onChange={(e) =>
-                  setNewEntry({ ...newEntry, organization: e.target.value })
-                }
-                placeholder="Organisation *"
-                className="px-3.5 py-2.5 text-sm bg-white border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-              />
-              <input
-                type="text"
-                value={newEntry.period}
-                onChange={(e) => setNewEntry({ ...newEntry, period: e.target.value })}
-                placeholder="Employment Dates (e.g., 2024 – 2025)"
-                className="px-3.5 py-2.5 text-sm bg-white border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[#12141D] mb-1.5">
-                Responsibilities (one per line)
-              </label>
-              <textarea
-                rows={4}
-                value={newEntry.bullets}
-                onChange={(e) => setNewEntry({ ...newEntry, bullets: e.target.value })}
-                placeholder="Enter each responsibility on a new line..."
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-              />
-            </div>
-            <div className="flex items-center justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={() => setAdding(false)}
-                className="px-4 py-2 rounded-lg bg-white border border-[#E6E8EE] text-xs font-semibold text-[#525866]"
-              >
-                Cancel
-              </button>
-              <button
-                type="submit"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#5A3EC8] hover:bg-[#482FB0] text-white text-xs font-semibold"
-              >
-                <Check className="w-3.5 h-3.5" />
-                Save Entry
-              </button>
-            </div>
-          </form>
-        )}
+            // Work Experience
+          </h2>
+        </div>
 
         {/* Vertical Career Timeline */}
         <div className="relative pl-7 sm:pl-9">
@@ -307,155 +124,42 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({
           />
 
           <ol className="space-y-12">
-            {timelineItems.map((entry) => {
-              const isEditing = editingId === entry.id && draft;
-              const isEditablePlaceholderDate =
-                entry.period.toLowerCase().includes('add employment dates');
+            {timelineItems.map((entry) => (
+              <li key={entry.id} className="relative animate-fade-up">
+                {/* Small circular timeline marker */}
+                <span
+                  className="absolute -left-7 sm:-left-9 top-2 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#5A3EC8] ring-4 ring-white border border-[#5A3EC8]"
+                  aria-hidden="true"
+                />
 
-              return (
-                <li key={entry.id} className="relative animate-fade-up">
-                  {/* Small circular timeline marker */}
-                  <span
-                    className="absolute -left-7 sm:-left-9 top-2 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-[#5A3EC8] ring-4 ring-white border border-[#5A3EC8]"
-                    aria-hidden="true"
-                  />
-
-                  {isEditing ? (
-                    <form
-                      onSubmit={saveEdit}
-                      className="rounded-xl bg-[#F7F8FA] border border-[#5A3EC8] p-5 sm:p-6 space-y-4"
-                    >
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div>
-                          <label className="block text-xs font-semibold text-[#12141D] mb-1">
-                            Position
-                          </label>
-                          <input
-                            type="text"
-                            value={draft.role}
-                            onChange={(e) => setDraft({ ...draft, role: e.target.value })}
-                            className="w-full px-3 py-2 text-sm font-semibold bg-white border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-semibold text-[#12141D] mb-1">
-                            Organisation
-                          </label>
-                          <input
-                            type="text"
-                            value={draft.organization}
-                            onChange={(e) =>
-                              setDraft({ ...draft, organization: e.target.value })
-                            }
-                            className="w-full px-3 py-2 text-sm bg-white border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-semibold text-[#12141D] mb-1">
-                            Employment Dates
-                          </label>
-                          <input
-                            type="text"
-                            value={draft.period}
-                            onChange={(e) => setDraft({ ...draft, period: e.target.value })}
-                            placeholder="e.g., 2024 – 2025"
-                            className="w-full px-3 py-2 text-sm bg-white border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-semibold text-[#12141D] mb-1">
-                          Responsibilities (one bullet per line)
-                        </label>
-                        <textarea
-                          rows={5}
-                          value={draftBullets}
-                          onChange={(e) => setDraftBullets(e.target.value)}
-                          className="w-full px-3 py-2 text-sm bg-white border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-                        />
-                      </div>
-
-                      <div className="flex items-center justify-end gap-2">
-                        <button
-                          type="button"
-                          onClick={cancelEdit}
-                          className="px-3.5 py-2 rounded-lg bg-white border border-[#E6E8EE] text-xs font-semibold text-[#525866]"
-                        >
-                          Cancel
-                        </button>
-                        <button
-                          type="submit"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#5A3EC8] hover:bg-[#482FB0] text-white text-xs font-semibold"
-                        >
-                          <Check className="w-3.5 h-3.5" />
-                          Save Changes
-                        </button>
-                      </div>
-                    </form>
-                  ) : (
-                    <div className="group">
-                      {/* Header Row: Bold Job Title + Accent Organisation on Left, Dates aligned Far Right */}
-                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-6">
-                        <div className="min-w-0">
-                          <h3 className="font-display text-xl sm:text-2xl font-bold text-[#12141D] tracking-tight">
-                            {entry.role}
-                          </h3>
-                          <p className="mt-1 text-sm sm:text-base font-semibold text-[#5A3EC8]">
-                            {entry.organization}
-                          </p>
-                        </div>
-
-                        <div className="flex items-center gap-2 sm:justify-end shrink-0 sm:pt-1">
-                          {isEditablePlaceholderDate ? (
-                            <button
-                              type="button"
-                              onClick={() => startEdit(entry)}
-                              className="font-mono text-xs sm:text-sm text-[#5A3EC8] hover:underline tabular-nums whitespace-nowrap"
-                              title="Click to enter your employment dates"
-                            >
-                              {entry.period}
-                            </button>
-                          ) : (
-                            <span className="font-mono text-xs sm:text-sm font-medium text-[#525866] tabular-nums whitespace-nowrap">
-                              {entry.period}
-                            </span>
-                          )}
-
-                          <button
-                            type="button"
-                            onClick={() => startEdit(entry)}
-                            className="p-1.5 rounded-md text-[#525866] hover:text-[#5A3EC8] hover:bg-[#F7F8FA] transition-colors"
-                            aria-label={`Edit ${entry.role} at ${entry.organization}`}
-                            title="Edit dates or responsibilities"
-                          >
-                            <Pencil className="w-3.5 h-3.5" />
-                          </button>
-                          {timelineItems.length > 1 && (
-                            <button
-                              type="button"
-                              onClick={() => onDeleteTimelineItem(entry.id)}
-                              className="p-1.5 rounded-md text-[#525866] hover:text-[#B91C1C] hover:bg-[#FEF2F2] transition-colors"
-                              aria-label={`Remove ${entry.role}`}
-                              title="Remove entry"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Responsibilities Bullet List */}
-                      <ul className="mt-4 space-y-2 list-disc pl-5 text-sm sm:text-[15px] text-[#525866] leading-relaxed marker:text-[#5A3EC8]">
-                        {entry.responsibilities.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
+                <div>
+                  {/* Header Row: Bold Job Title + Accent Organisation on Left, Dates aligned Far Right */}
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-6">
+                    <div className="min-w-0">
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-[#12141D] tracking-tight">
+                        {entry.role}
+                      </h3>
+                      <p className="mt-1 text-sm sm:text-base font-semibold text-[#5A3EC8]">
+                        {entry.organization}
+                      </p>
                     </div>
-                  )}
-                </li>
-              );
-            })}
+
+                    <div className="shrink-0 sm:pt-1">
+                      <span className="font-mono text-xs sm:text-sm font-medium text-[#525866] tabular-nums whitespace-nowrap">
+                        {entry.period}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Responsibilities Bullet List */}
+                  <ul className="mt-4 space-y-2 list-disc pl-5 text-sm sm:text-[15px] text-[#525866] leading-relaxed marker:text-[#5A3EC8]">
+                    {entry.responsibilities.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
           </ol>
         </div>
       </div>

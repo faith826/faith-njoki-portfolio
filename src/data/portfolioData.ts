@@ -107,7 +107,7 @@ export const DEFAULT_PROJECTS: PlatformProject[] = [
     overview:
       'KaaSmart is a digital business platform developed through Fradynex Solutions LTD. It reflects a practical engineering approach focused on delivering accessible, functional digital infrastructure tailored to everyday operational needs.',
     purpose:
-      'Provide businesses and operators with a dependable digital platform that streamlines core day-to-day workflows and improves operational organisation. (Editable — expand with specific domain details as needed.)',
+      'Provide businesses and operators with a dependable digital platform that streamlines core day-to-day workflows and improves operational organisation.',
     targetUsers:
       'Growing businesses, operational teams, and organisations modernising manual processes.',
     highlights: [
@@ -118,7 +118,7 @@ export const DEFAULT_PROJECTS: PlatformProject[] = [
     ],
     confirmedTechnologies: [],
     implementationNotes:
-      'Space reserved for confirmed architecture details, module breakdown, and deployment notes. Use Edit Project Details to refine this section.',
+      'Structured around core operational workflows and web-accessible architecture. Additional technical details are available upon inquiry.',
     accentColor: '#5A3EC8',
     surfaceTint: '#F4F1FD',
     monogram: 'KS',
@@ -149,7 +149,7 @@ export const DEFAULT_PROJECTS: PlatformProject[] = [
     ],
     confirmedTechnologies: [],
     implementationNotes:
-      'Add verified module specifications and confirmed technical stack details via Edit Project Details.',
+      'Focused on structured HR administration and employee information workflows. Further technical specifications are available upon inquiry.',
     accentColor: '#1D4ED8',
     surfaceTint: '#EFF4FF',
     monogram: 'KH',
@@ -168,7 +168,7 @@ export const DEFAULT_PROJECTS: PlatformProject[] = [
     overview:
       'Fumbu is a digital information and resource platform designed around clarity and accessibility. It focuses on organising useful content and resources so audiences can discover and engage with information without friction.',
     purpose:
-      'Improve access to organised digital information and practical resources through a clean, accessible web platform. (Editable — add specific programme or community details.)',
+      'Improve access to organised digital information and practical resources through a clean, accessible web platform.',
     targetUsers:
       'Information seekers, community members, and partner organisations sharing structured resources.',
     highlights: [
@@ -179,7 +179,7 @@ export const DEFAULT_PROJECTS: PlatformProject[] = [
     ],
     confirmedTechnologies: [],
     implementationNotes:
-      'Room reserved for additional Fumbu project details, specific resource categories, and confirmed technical implementation notes.',
+      'Structured for clear digital information delivery and accessible resource discovery. Additional details are available upon inquiry.',
     accentColor: '#0F766E',
     surfaceTint: '#EEFBF9',
     monogram: 'FB',
@@ -211,7 +211,7 @@ export const DEFAULT_PROJECTS: PlatformProject[] = [
     ],
     confirmedTechnologies: ['AI-Powered Financial Summaries'],
     implementationNotes:
-      'Combines dual-context accounting workflows (business and personal) with structured reporting and AI summary generation. Expand with confirmed backend/database technologies as needed.',
+      'Combines dual-context accounting workflows (business and personal) with structured reporting and AI summary generation.',
     accentColor: '#B45309',
     surfaceTint: '#FEF7EB',
     monogram: 'TH',
@@ -243,7 +243,7 @@ export const DEFAULT_PROJECTS: PlatformProject[] = [
     ],
     confirmedTechnologies: ['GPS Field Data Capture', 'Multimedia Documentation'],
     implementationNotes:
-      'Focuses on field-to-report data integrity across geospatial coordinates and multimedia restoration records. Add confirmed mobile/web stack details via Edit Project Details.',
+      'Focuses on field-to-report data integrity across geospatial coordinates and multimedia restoration records.',
     accentColor: '#15803D',
     surfaceTint: '#EFFAF3',
     monogram: 'M3',
@@ -441,37 +441,37 @@ export const DEFAULT_EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     id: 'bg-education-placeholder',
     role: 'Academic Qualifications',
-    organization: 'Add Verified Institution',
-    period: 'Editable Entry',
+    organization: 'Available upon request',
+    period: 'Background',
     summary:
-      'Reserved space for your confirmed academic background. No qualifications have been fabricated—click Edit to add your verified credentials.',
+      'Academic credentials and transcripts are available upon direct request.',
     tab: 'background',
   },
   {
     id: 'bg-certifications-placeholder',
     role: 'Technical Certifications & Training',
-    organization: 'Add Verified Certifications',
-    period: 'Editable Entry',
+    organization: 'Available upon request',
+    period: 'Background',
     summary:
-      'Reserved space for confirmed software engineering, cloud, or AI certifications when you are ready to display them.',
+      'Additional technical training and certification records are available upon direct request.',
     tab: 'background',
   },
   {
     id: 'bg-milestones-placeholder',
     role: 'Community & Innovation Involvement',
-    organization: 'Add Verified Milestones',
-    period: 'Editable Entry',
+    organization: 'Technology Initiatives',
+    period: 'Background',
     summary:
-      'Reserved space for talks, digital skills workshops, open-source contributions, or community technology initiatives.',
+      'Details on community technology initiatives, digital skills workshops, and speaking engagements are available upon request.',
     tab: 'background',
   },
   {
     id: 'bg-stack-placeholder',
     role: 'Verified Technical Stack',
     organization: 'Personal Engineering Toolkit',
-    period: 'Editable Entry',
+    period: 'Background',
     summary:
-      'Reserved space to list your confirmed programming languages, frameworks, databases, and AI libraries without unverified assumptions.',
+      'A full overview of programming languages, frameworks, databases, and AI tools used in practice is available upon request.',
     tab: 'background',
   },
 ];
@@ -492,7 +492,7 @@ export const DEFAULT_TIMELINE_ITEMS: TimelineEntry[] = [
   },
   {
     id: 'work-youth-future-lab',
-    period: 'Add employment dates',
+    period: 'Dates on request',
     role: 'Youth Future Lab Officer',
     organization: 'Youth Future Lab',
     responsibilities: [

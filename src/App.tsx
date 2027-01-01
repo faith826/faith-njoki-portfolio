@@ -5,11 +5,8 @@ import {
   DEFAULT_PROFILE_META,
   DEFAULT_PROJECTS,
   DEFAULT_TIMELINE_ITEMS,
-  EditableProfileMeta,
-  ExperienceItem,
   PageId,
   PlatformProject,
-  TimelineEntry,
 } from './data/portfolioData';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -31,97 +28,15 @@ interface AppProps {
   currentPage?: PageId;
 }
 
-const STORAGE_KEYS = {
-  projects: 'faith_njoki_portfolio_projects_v1',
-  experience: 'faith_njoki_portfolio_experience_v1',
-  timeline: 'faith_njoki_portfolio_timeline_v2',
-  profile: 'faith_njoki_portfolio_profile_v1',
-};
-
-function loadFromStorage<T>(key: string, fallback: T): T {
-  try {
-    const raw = window.localStorage.getItem(key);
-    if (!raw) return fallback;
-    return JSON.parse(raw) as T;
-  } catch {
-    return fallback;
-  }
-}
-
 export default function App({ currentPage = 'home' }: AppProps) {
-  const [projects, setProjects] = useState<PlatformProject[]>(() =>
-    loadFromStorage(STORAGE_KEYS.projects, DEFAULT_PROJECTS)
-  );
-  const [experienceItems, setExperienceItems] = useState<ExperienceItem[]>(() =>
-    loadFromStorage(STORAGE_KEYS.experience, DEFAULT_EXPERIENCE_ITEMS)
-  );
-  const [timelineItems, setTimelineItems] = useState<TimelineEntry[]>(() =>
-    loadFromStorage(STORAGE_KEYS.timeline, DEFAULT_TIMELINE_ITEMS)
-  );
-  const [profileMeta, setProfileMeta] = useState<EditableProfileMeta>(() => {
-    const stored = loadFromStorage<Partial<EditableProfileMeta>>(
-      STORAGE_KEYS.profile,
-      {}
-    );
-    const merged: EditableProfileMeta = {
-      ...DEFAULT_PROFILE_META,
-      ...stored,
-    };
-    if (!stored.email || stored.email === 'faith@fradynex.com') {
-      merged.email = DEFAULT_PROFILE_META.email;
-    }
-    if (!stored.linkedinUrl || stored.linkedinUrl === 'https://www.linkedin.com') {
-      merged.linkedinUrl = DEFAULT_PROFILE_META.linkedinUrl;
-    }
-    if (!stored.whatsappNumber) {
-      merged.whatsappNumber = DEFAULT_PROFILE_META.whatsappNumber;
-    }
-    return merged;
-  });
+  const projects = DEFAULT_PROJECTS;
+  const experienceItems = DEFAULT_EXPERIENCE_ITEMS;
+  const timelineItems = DEFAULT_TIMELINE_ITEMS;
+  const profileMeta = DEFAULT_PROFILE_META;
 
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
-  const [startProjectEdit, setStartProjectEdit] = useState(false);
   const [cvModalOpen, setCvModalOpen] = useState(false);
-
-  // Persist user refinements to localStorage across all pages
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(projects));
-    } catch {
-      // Ignore storage quota errors cleanly
-    }
-  }, [projects]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(
-        STORAGE_KEYS.experience,
-        JSON.stringify(experienceItems)
-      );
-    } catch {
-      // Ignore storage quota errors cleanly
-    }
-  }, [experienceItems]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(
-        STORAGE_KEYS.timeline,
-        JSON.stringify(timelineItems)
-      );
-    } catch {
-      // Ignore storage quota errors cleanly
-    }
-  }, [timelineItems]);
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(profileMeta));
-    } catch {
-      // Ignore storage quota errors cleanly
-    }
-  }, [profileMeta]);
 
   // Open deep-linked project modal when arriving at projects.html?project=<id>
   useEffect(() => {
@@ -130,7 +45,6 @@ export default function App({ currentPage = 'home' }: AppProps) {
     const projectParam = params.get('project');
     if (projectParam && projects.some((p) => p.id === projectParam)) {
       setSelectedProjectId(projectParam);
-      setStartProjectEdit(false);
     }
   }, [currentPage, projects]);
 
@@ -147,47 +61,8 @@ export default function App({ currentPage = 'home' }: AppProps) {
   const selectedProject =
     projects.find((p) => p.id === selectedProjectId) ?? null;
 
-  const handleOpenProject = (project: PlatformProject, edit = false) => {
+  const handleOpenProject = (project: PlatformProject) => {
     setSelectedProjectId(project.id);
-    setStartProjectEdit(edit);
-  };
-
-  const handleSaveProject = (updated: PlatformProject) => {
-    setProjects((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
-  };
-
-  const handleResetProject = (projectId: string) => {
-    const original = DEFAULT_PROJECTS.find((p) => p.id === projectId);
-    if (!original) return;
-    setProjects((prev) => prev.map((p) => (p.id === projectId ? original : p)));
-  };
-
-  const handleUpdateExperienceItem = (updated: ExperienceItem) => {
-    setExperienceItems((prev) =>
-      prev.map((item) => (item.id === updated.id ? updated : item))
-    );
-  };
-
-  const handleSaveTimelineItem = (entry: TimelineEntry) => {
-    setTimelineItems((prev) =>
-      prev.map((item) => (item.id === entry.id ? entry : item))
-    );
-  };
-
-  const handleAddTimelineItem = (entry: TimelineEntry) => {
-    setTimelineItems((prev) => [entry, ...prev]);
-  };
-
-  const handleDeleteTimelineItem = (id: string) => {
-    setTimelineItems((prev) => prev.filter((item) => item.id !== id));
-  };
-
-  const handleResetTimeline = () => {
-    setTimelineItems(DEFAULT_TIMELINE_ITEMS);
-  };
-
-  const handleUpdatePortrait = (dataUrl: string | null) => {
-    setProfileMeta((prev) => ({ ...prev, customPortraitDataUrl: dataUrl }));
   };
 
   return (
@@ -200,7 +75,6 @@ export default function App({ currentPage = 'home' }: AppProps) {
             <HeroSection
               profileMeta={profileMeta}
               onOpenCv={() => setCvModalOpen(true)}
-              onUpdatePortrait={handleUpdatePortrait}
             />
             <HomeFeaturedPreview projects={projects} />
           </>
@@ -335,7 +209,7 @@ export default function App({ currentPage = 'home' }: AppProps) {
             <PageBanner
               pageLabel="Experience"
               title="Practical Experience & Digital Innovation Journey"
-              description="Hands-on software development across Fradynex Solutions LTD platforms, creative practice, and an editable timeline you can refine anytime."
+              description="Hands-on software development across Fradynex Solutions LTD platforms, creative practice, and career timeline."
               action={
                 <button
                   type="button"
@@ -347,15 +221,7 @@ export default function App({ currentPage = 'home' }: AppProps) {
                 </button>
               }
             />
-            <ExperienceSection
-              experienceItems={experienceItems}
-              onUpdateExperienceItem={handleUpdateExperienceItem}
-              timelineItems={timelineItems}
-              onSaveTimelineItem={handleSaveTimelineItem}
-              onAddTimelineItem={handleAddTimelineItem}
-              onDeleteTimelineItem={handleDeleteTimelineItem}
-              onResetTimeline={handleResetTimeline}
-            />
+            <ExperienceSection timelineItems={timelineItems} />
           </>
         )}
 
@@ -366,10 +232,7 @@ export default function App({ currentPage = 'home' }: AppProps) {
               title="Let's Connect & Build Together"
               description="Reach out directly for software engineering collaborations, AI application development, or platform inquiries."
             />
-            <ContactSection
-              profileMeta={profileMeta}
-              onUpdateProfileMeta={setProfileMeta}
-            />
+            <ContactSection profileMeta={profileMeta} />
           </>
         )}
       </main>
@@ -379,20 +242,15 @@ export default function App({ currentPage = 'home' }: AppProps) {
       <ProjectDetailModal
         project={selectedProject}
         allProjects={projects}
-        initialEditing={startProjectEdit}
         onClose={() => {
           setSelectedProjectId(null);
-          setStartProjectEdit(false);
           if (window.location.search.includes('project=')) {
             window.history.replaceState({}, '', 'projects.html');
           }
         }}
         onSelectProject={(p) => {
           setSelectedProjectId(p.id);
-          setStartProjectEdit(false);
         }}
-        onSaveProject={handleSaveProject}
-        onResetProject={handleResetProject}
       />
 
       <CvModal

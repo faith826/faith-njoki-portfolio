@@ -1,12 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Check,
   CheckCircle2,
-  Pencil,
-  RotateCcw,
   X,
 } from 'lucide-react';
 import { PlatformProject } from '../data/portfolioData';
@@ -15,36 +12,16 @@ import { PlatformVisual } from './PlatformVisual';
 interface ProjectDetailModalProps {
   project: PlatformProject | null;
   allProjects: PlatformProject[];
-  initialEditing?: boolean;
   onClose: () => void;
   onSelectProject: (project: PlatformProject) => void;
-  onSaveProject: (updated: PlatformProject) => void;
-  onResetProject: (projectId: string) => void;
 }
 
 export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
   project,
   allProjects,
-  initialEditing = false,
   onClose,
   onSelectProject,
-  onSaveProject,
-  onResetProject,
 }) => {
-  const [isEditing, setIsEditing] = useState(initialEditing);
-  const [draft, setDraft] = useState<PlatformProject | null>(project);
-  const [highlightsText, setHighlightsText] = useState('');
-  const [techText, setTechText] = useState('');
-
-  useEffect(() => {
-    setDraft(project);
-    setIsEditing(initialEditing);
-    if (project) {
-      setHighlightsText(project.highlights.join('\n'));
-      setTechText(project.confirmedTechnologies.join(', '));
-    }
-  }, [project, initialEditing]);
-
   useEffect(() => {
     if (!project) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -54,31 +31,12 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
     return () => window.removeEventListener('keydown', handleKey);
   }, [project, onClose]);
 
-  if (!project || !draft) return null;
+  if (!project) return null;
 
   const currentIdx = allProjects.findIndex((p) => p.id === project.id);
   const prevProject =
     allProjects[(currentIdx - 1 + allProjects.length) % allProjects.length];
   const nextProject = allProjects[(currentIdx + 1) % allProjects.length];
-
-  const handleSave = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleanedHighlights = highlightsText
-      .split('\n')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    const cleanedTech = techText
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-
-    onSaveProject({
-      ...draft,
-      highlights: cleanedHighlights.length > 0 ? cleanedHighlights : draft.highlights,
-      confirmedTechnologies: cleanedTech,
-    });
-    setIsEditing(false);
-  };
 
   return (
     <div
@@ -110,16 +68,6 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {!isEditing && (
-              <button
-                type="button"
-                onClick={() => setIsEditing(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E6E8EE] hover:border-[#5A3EC8] text-xs font-semibold text-[#12141D] hover:text-[#5A3EC8] transition-colors whitespace-nowrap"
-              >
-                <Pencil className="w-3.5 h-3.5" />
-                Edit Details
-              </button>
-            )}
             <a
               href={project.website}
               target="_blank"
@@ -152,154 +100,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             />
           </div>
 
-          {isEditing ? (
-            <form onSubmit={handleSave} className="p-6 sm:p-8 space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E6E8EE]">
-                <div>
-                  <h3 className="font-display text-lg font-bold text-[#12141D]">
-                    Refine Project Information
-                  </h3>
-                  <p className="text-xs text-[#525866] mt-0.5">
-                    Changes are saved locally in your browser so you can customize each platform
-                    description accurately.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onResetProject(project.id);
-                    setIsEditing(false);
-                  }}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#525866] hover:text-[#12141D]"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  Reset to Default
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-[#12141D] mb-1.5">
-                    Attribution / Relationship
-                  </label>
-                  <input
-                    type="text"
-                    value={draft.relationship}
-                    onChange={(e) => setDraft({ ...draft, relationship: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-sm border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[#12141D] mb-1.5">
-                    Confirmed Technologies (comma-separated)
-                  </label>
-                  <input
-                    type="text"
-                    value={techText}
-                    onChange={(e) => setTechText(e.target.value)}
-                    placeholder="e.g., React, PostgreSQL, Python"
-                    className="w-full px-3.5 py-2.5 text-sm border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[#12141D] mb-1.5">
-                  Card Short Description
-                </label>
-                <textarea
-                  rows={2}
-                  value={draft.shortDescription}
-                  onChange={(e) => setDraft({ ...draft, shortDescription: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[#12141D] mb-1.5">
-                  Full Project Overview
-                </label>
-                <textarea
-                  rows={3}
-                  value={draft.overview}
-                  onChange={(e) => setDraft({ ...draft, overview: e.target.value })}
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-[#12141D] mb-1.5">
-                    Purpose &amp; Value
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={draft.purpose}
-                    onChange={(e) => setDraft({ ...draft, purpose: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-sm border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[#12141D] mb-1.5">
-                    Target Users
-                  </label>
-                  <textarea
-                    rows={3}
-                    value={draft.targetUsers}
-                    onChange={(e) => setDraft({ ...draft, targetUsers: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-sm border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[#12141D] mb-1.5">
-                  Key Capabilities / Focus Areas (one per line)
-                </label>
-                <textarea
-                  rows={4}
-                  value={highlightsText}
-                  onChange={(e) => setHighlightsText(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[#12141D] mb-1.5">
-                  Technical Implementation Notes
-                </label>
-                <textarea
-                  rows={2}
-                  value={draft.implementationNotes}
-                  onChange={(e) =>
-                    setDraft({ ...draft, implementationNotes: e.target.value })
-                  }
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#D7DAE2] rounded-lg focus:border-[#5A3EC8] focus:outline-none"
-                />
-              </div>
-
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E6E8EE]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDraft(project);
-                    setIsEditing(false);
-                  }}
-                  className="px-4 py-2.5 rounded-lg border border-[#D7DAE2] text-sm font-medium text-[#525866] hover:text-[#12141D]"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-lg bg-[#5A3EC8] hover:bg-[#482FB0] text-white text-sm font-semibold"
-                >
-                  <Check className="w-4 h-4" />
-                  Save Changes
-                </button>
-              </div>
-            </form>
-          ) : (
-            <div className="p-6 sm:p-8 space-y-7">
+          <div className="p-6 sm:p-8 space-y-7">
               {/* Relationship & External Link Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#E6E8EE] text-sm">
                 <div>
@@ -378,15 +179,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                     </p>
                   ) : (
                     <p className="text-sm text-[#525866]">
-                      No unverified stack listed. Click{' '}
-                      <button
-                        type="button"
-                        onClick={() => setIsEditing(true)}
-                        className="font-semibold text-[#5A3EC8] hover:underline"
-                      >
-                        Edit Details
-                      </button>{' '}
-                      to add confirmed technologies.
+                      Technical stack details available upon request.
                     </p>
                   )}
                 </div>
@@ -400,7 +193,6 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 </div>
               </div>
             </div>
-          )}
         </div>
 
         {/* Bottom Prev / Next Platform Navigation */}
